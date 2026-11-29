@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <title>はじめてのWebサービス</title>
+</head>
+<body>
+  <h1>やることリスト</h1>
+  <input type="text" placeholder="やることを入力">
+  <button>追加</button>
+    <ul></ul>
+
+  <script>
+    const input = document.querySelector('input');
+    const button = document.querySelector('button');
+    const list = document.querySelector('ul');
+
+    // 保存してある項目を読み込む(なければ空)
+    let todos = JSON.parse(localStorage.getItem('todos')) || [];
+
+    // 項目を保存する
+    function save() {
+      localStorage.setItem('todos', JSON.stringify(todos));
+    }
+
+    // 項目を画面に表示し直す
+    function render() {
+      list.textContent = '';
+
+      todos.forEach(function (text, index) {
+        const item = document.createElement('li');
+        item.textContent = text;
+
+        const deleteButton = document.createElement('button');
+        deleteButton.textContent = '削除';
+        deleteButton.style.marginLeft = '10px';
+        deleteButton.addEventListener('click', function () {
+          todos.splice(index, 1);
+          save();
+          render();
+        });
+        item.appendChild(deleteButton);
+
+        list.appendChild(item);
+      });
+    }
+
+    button.addEventListener('click', function () {
+      const text = input.value.trim();
+      if (text === '') return;
+
+      todos.push(text);
+      save();
+      render();
+
+      input.value = '';
+    });
+
+    render();
+  </script>
+</body>
+</html>  <style>
+    body {
+      font-family: sans-serif;
+      background-color: #f0f4f8;
+      text-align: center;
+      padding-top: 50px;
+    }
+    h1 {
+      color: #2b6cb0;
+    }
+    input {
+      padding: 10px;
+      width: 250px;
+      border: 1px solid #aaa;
+      border-radius: 6px;
+    }
+    button {
+      padding: 10px 20px;
+      background-color: #2b6cb0;
+      color: white;
+      border: none;
+      border-radius: 6px;
+    }
+  </style>
