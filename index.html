@@ -2,13 +2,46 @@
 <html lang="ja">
 <head>
   <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>はじめてのWebサービス</title>
+  <style>
+    body {
+      font-family: sans-serif;
+      background-color: #f0f4f8;
+      text-align: center;
+      padding-top: 50px;
+    }
+    h1 {
+      color: #2b6cb0;
+    }
+    input {
+      padding: 10px;
+      width: 250px;
+      max-width: 60%;
+      border: 1px solid #aaa;
+      border-radius: 6px;
+    }
+    button {
+      padding: 10px 20px;
+      background-color: #2b6cb0;
+      color: white;
+      border: none;
+      border-radius: 6px;
+    }
+    ul {
+      list-style: none;
+      padding: 0;
+    }
+    li {
+      margin-bottom: 10px;
+    }
+  </style>
 </head>
 <body>
   <h1>やることリスト</h1>
   <input type="text" placeholder="やることを入力">
   <button>追加</button>
-    <ul></ul>
+  <ul></ul>
 
   <script>
     const input = document.querySelector('input');
@@ -59,27 +92,4 @@
     render();
   </script>
 </body>
-</html>  <style>
-    body {
-      font-family: sans-serif;
-      background-color: #f0f4f8;
-      text-align: center;
-      padding-top: 50px;
-    }
-    h1 {
-      color: #2b6cb0;
-    }
-    input {
-      padding: 10px;
-      width: 250px;
-      border: 1px solid #aaa;
-      border-radius: 6px;
-    }
-    button {
-      padding: 10px 20px;
-      background-color: #2b6cb0;
-      color: white;
-      border: none;
-      border-radius: 6px;
-    }
-  </style>
+</html>
