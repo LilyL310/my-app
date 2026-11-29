@@ -16,10 +16,13 @@
     }
     input {
       padding: 10px;
-      width: 250px;
-      max-width: 60%;
+      margin: 4px;
       border: 1px solid #aaa;
       border-radius: 6px;
+    }
+    #task {
+      width: 250px;
+      max-width: 80%;
     }
     button {
       padding: 10px 20px;
@@ -35,21 +38,35 @@
     li {
       margin-bottom: 10px;
     }
+    .done {
+      text-decoration: line-through;
+      color: #888;
+    }
   </style>
 </head>
 <body>
   <h1>やることリスト</h1>
-  <input type="text" placeholder="やることを入力">
+  <input type="text" id="task" placeholder="やることを入力">
+  <input type="date" id="due" aria-label="締め切り日">
   <button>追加</button>
   <ul></ul>
 
   <script>
-    const input = document.querySelector('input');
+    const input = document.querySelector('#task');
+    const dueInput = document.querySelector('#due');
     const button = document.querySelector('button');
     const list = document.querySelector('ul');
 
     // 保存してある項目を読み込む(なければ空)
     let todos = JSON.parse(localStorage.getItem('todos')) || [];
+
+    // 前の形式(文字だけ)の項目を、新しい形式に直す
+    todos = todos.map(function (todo) {
+      if (typeof todo === 'string') {
+        return { text: todo, due: '' };
+      }
+      return todo;
+    });
 
     // 項目を保存する
     function save() {
@@ -60,9 +77,30 @@
     function render() {
       list.textContent = '';
 
-      todos.forEach(function (text, index) {
+      todos.forEach(function (todo, index) {
         const item = document.createElement('li');
-        item.textContent = text;
+
+        // 完了チェック
+        const checkbox = document.createElement('input');
+        checkbox.type = 'checkbox';
+        checkbox.checked = todo.done === true;
+        checkbox.addEventListener('change', function () {
+          todo.done = checkbox.checked;
+          save();
+          render();
+        });
+        item.appendChild(checkbox);
+
+        // 内容と締め切り
+        const label = document.createElement('span');
+        label.textContent = todo.text;
+        if (todo.due !== '') {
+          label.textContent += '(締め切り: ' + todo.due + ')';
+        }
+        if (todo.done) {
+          label.className = 'done';
+        }
+        item.appendChild(label);
 
         const deleteButton = document.createElement('button');
         deleteButton.textContent = '削除';
@@ -82,11 +120,12 @@
       const text = input.value.trim();
       if (text === '') return;
 
-      todos.push(text);
+      todos.push({ text: text, due: dueInput.value, done: false });
       save();
       render();
 
       input.value = '';
+      dueInput.value = '';
     });
 
     render();
